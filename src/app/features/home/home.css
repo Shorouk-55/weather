@@ -1,0 +1,15 @@
+h1 {
+    font-family: "Playfair Display", serif;
+}
+
+input {
+    background-color: #3e3e4c63 !important;
+    border: 0 !important;
+    padding-left: 30px !important;
+    color: #fff !important;
+}
+
+input::placeholder {
+    color: #fff;
+    font-size: small;
+}

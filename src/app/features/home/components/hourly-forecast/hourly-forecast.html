@@ -1,0 +1,20 @@
+<div class="col-span-1 bg-[#34344478] rounded-xl p-3 ">
+    <div class="flxe items-center justify-between ">
+        <p class="capitalize mb-2 font-bold">hourly forcast</p>
+    </div>
+    <div class="h-20 md:h-[80vh] lg:h-[75vh] scroll-ml-3 overflow-y-scroll">
+        @for (hour of days()[0].hour; track $index) {
+        <div class="flex items-center justify-between bg-[#34344478] p-2 mb-2 rounded-xl">
+            <div>
+                <img class="size-12 md:size-15" [src]="hour.condition.icon" alt="Sun Icon">
+                <p class="text-[13px]">{{hour.time|date: 'shortTime'}}</p>
+            </div>
+            <p>{{hour.temp_c}}
+                <sup class=" mt-1">
+                    <i class="pi pi-circle" style="font-size: 0.4rem;"></i>
+                </sup>
+            </p>
+        </div>
+        }
+    </div>
+</div>

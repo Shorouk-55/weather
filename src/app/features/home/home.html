@@ -1,0 +1,86 @@
+<main>
+    @if(isLoading()){
+    <div class="card flex justify-center items-center h-60">
+        <p-progress-spinner ariaLabel="loading" />
+    </div>}@else {
+    <section>
+        <div class="mx-4 lg:container md:mx-auto my-6 ">
+            <div class="text-center my-3">
+                <h1 class="capitalize text-2xl sm:text-3xl md:text-4xl mb-4">
+                    how's the sky looking today
+                </h1>
+                <div class=" sm:w-3/4 md:w-1/2 mx-auto">
+                    <!-- Input Field -->
+                    <div class="relative flex items-center">
+                        <span class="absolute left-3 text-gray-400 pi pi-search"></span>
+                        <input id="search" type="text" pInputText [ngModel]="city()" (ngModelChange)="city.set($event)"
+                            placeholder="Search for a place.."
+                            class="w-full text-white pl-10 pr-4 py-2 border border-gray-600 rounded-xl" />
+                    </div>
+                </div>
+            </div>
+            <!-- grid part two -->
+            <div class="md:grid grid-cols-3 gap-5 sm:m-10 items-start">
+                <!-- left part -->
+                <div class="col-span-2">
+                    <div
+                        class="w-full  bg-linear-to-br from-[#afc8e47a] to-[#355a85a4] md:flex items-center justify-between px-10 py-20 rounded-xl">
+                        <div class="city">
+                            <h3 class="text-2xl mb-3" aria-label="Location Name">{{data()?.location?.name}},
+                                {{data()?.location?.country}}</h3>
+                            <p class="text-gray-400">{{data().forecast.forecastday[0].date}}</p>
+                        </div>
+                        <div class="temp flex md:flex-wrap lg:flex-nowrap items-center gap-2">
+                            <img class="w-10 h-10" [src]="data()?.current?.condition?.icon" alt="Sun Icon">
+                            <p class="flex items-start sm:text-3xl md:text-7xl italic">
+                                {{ data()?.current?.temp_c }}
+                                <sup class=" mt-1">
+                                    <i class="pi pi-circle" style="font-size: 0.5rem;"></i>
+                                </sup>
+                            </p>
+
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 my-7">
+
+                        <ng-container *ngTemplateOutlet="card; context:{test: {content:data().forecast.forecastday[0].day.maxtemp_c,
+                    title:'max tembrature :',temp:true
+                    }}"></ng-container>
+
+                        <ng-container *ngTemplateOutlet="card; context:{test: {content:data().forecast.forecastday[0].day.mintemp_c,
+                    title:'min tembrature :',temp:true
+                    }}"></ng-container>
+                        <ng-container *ngTemplateOutlet="card; context:{test: {content:data()?.forecast?.forecastday[0]?.astro?.sunrise,
+                    title:'sun rise :'
+                    }}"></ng-container>
+                        <ng-container *ngTemplateOutlet="card; context:{test: {content:data()?.forecast?.forecastday[0]?.astro?.moonset,
+                    title:'moon rise :'
+                    }}"></ng-container>
+
+                    </div>
+
+                    <app-daily-forcast [data]="data() "></app-daily-forcast>
+
+                </div>
+                <!-- right part -->
+                <app-hourly-forecast [days]="days()"></app-hourly-forecast>
+            </div>
+        </div>
+    </section>
+    }
+
+    <ng-template #card let-data="test">
+        <div class="col-span-1 flex md:block  items-center justify-between  rounded-xl px-4 py-2 bg-[#34344478]">
+            <p class="capitalize text-sm mb-1.5">{{data.title}}</p>
+            <p>{{data.content}}
+                @if(data.temp){
+
+                <sup class=" mt-1">
+                    <i class="pi pi-circle" style="font-size: 0.5rem;"></i>
+                </sup>
+                }
+            </p>
+        </div>
+
+    </ng-template>
+</main>

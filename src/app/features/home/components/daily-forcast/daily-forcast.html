@@ -1,0 +1,56 @@
+<div>
+    <p class="capitalize font-bold mb-3">
+        daily forcast
+    </p>
+</div>
+<div class="grid grid-cols-1  md:grid-cols-3 gap-2">
+    <!-- days -->
+    <div class="col-span-1 bg-[#34344478] text-center px-4 py-2 rounded-xl">
+        <p>{{data().forecast.forecastday[0].date}}</p>
+        <img class="size-10 mx-auto" [src]="data()?.forecast.forecastday[0].day.condition?.icon" alt="day state">
+        <div class="flex items-center justify-between">
+            <p>{{data().forecast.forecastday[0].day.maxtemp_c}}
+                <sup class=" mt-1">
+                    <i class="pi pi-circle" style="font-size: 0.4rem;"></i>
+                </sup>
+            </p>
+            <p>{{data().forecast.forecastday[0].day.mintemp_c}}
+                <sup class=" mt-1">
+                    <i class="pi pi-circle" style="font-size: 0.4rem;"></i>
+                </sup>
+            </p>
+        </div>
+    </div>
+    <div class="col-span-1 bg-[#34344478] text-center px-4 py-2 rounded-xl">
+        <p>{{data()?.forecast.forecastday[1]?.date}}</p>
+        <img class="size-10 mx-auto" [src]="data()?.forecast.forecastday[1]?.day.condition?.icon" alt="day state">
+        <div class="flex items-center justify-between">
+            <p>{{data().forecast.forecastday[1]?.day.maxtemp_c}}
+                <sup class=" mt-1">
+                    <i class="pi pi-circle" style="font-size: 0.4rem;"></i>
+                </sup>
+            </p>
+            <p>{{data()?.forecast.forecastday[1]?.day.mintemp_c}}
+                <sup class=" mt-1">
+                    <i class="pi pi-circle" style="font-size: 0.4rem;"></i>
+                </sup>
+            </p>
+        </div>
+    </div>
+    <div class="col-span-1 bg-[#34344478] text-center px-4 py-2 rounded-xl">
+        <p>{{data()?.forecast.forecastday[2]?.date}}</p>
+        <img class="size-10 mx-auto" [src]="data()?.forecast.forecastday[2]?.day.condition.icon" alt="day state">
+        <div class="flex items-center justify-between">
+            <p>{{data()?.forecast.forecastday[2]?.day.maxtemp_c}}
+                <sup class=" mt-1">
+                    <i class="pi pi-circle" style="font-size: 0.4rem;"></i>
+                </sup>
+            </p>
+            <p>{{data()?.forecast.forecastday[2]?.day.mintemp_c}}
+                <sup class=" mt-1">
+                    <i class="pi pi-circle" style="font-size: 0.4rem;"></i>
+                </sup>
+            </p>
+        </div>
+    </div>
+</div>
